@@ -19,9 +19,9 @@ I believe consistency beats motivation, and growth starts outside the comfort zo
 
 ## 🛠 Tech Stack
 
-- 💻 Programming: (Add your languages here: JavaScript, Python, etc.)
+- 💻 Programming
 - 🌐 Web Development
-- 🎨 Creative Tools: Premiere Pro / DaVinci Resolve / etc.
+- 🎨 Creative Tools: Premiere Pro / DaVinci Resolve
 
 ---
 
