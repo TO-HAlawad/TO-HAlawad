@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="56" viewBox="0 0 168 56" shape-rendering="crispEdges">
+<style>
+:root{--paper:#e9e5db;--ink:#0d0e10;--card:#efebe2;--sig:#ff4d2e;--dot:#d3cfc3}
+@media (prefers-color-scheme:dark){:root{--paper:#0d0e10;--ink:#e9e5db;--card:#15171a;--dot:#26292e}}
+text{font-family:'Press Start 2P','VT323','JetBrains Mono','Courier New',monospace;fill:var(--ink)}
+.sig{fill:var(--sig)}
+</style>
+<rect x="8" y="8" width="156" height="44" fill="var(--sig)"/>
+<rect x="2" y="2" width="156" height="44" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="80" y="31" font-size="14" text-anchor="middle" style="fill:var(--ink)">AR</text>
+</svg>
