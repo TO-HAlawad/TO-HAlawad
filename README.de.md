@@ -102,9 +102,9 @@ Ein Ort für unabhängige Apps und Dienste: Produkte entdecken und öffnen, mit 
 
 ## Kontakt
 
+- Website: https://hlog-studio.com/links
 - LinkedIn: https://www.linkedin.com/in/hekmat-al-awad-962572246/
-- Instagram: https://www.instagram.com/hakimi047sy
-- E-Mail: hekmatalawad@gmx.de
+- E-Mail: hekmat.alawad@hlog-studio.com
 
 ---
 
