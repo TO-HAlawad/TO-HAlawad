@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قصتنا 💗</title>
+<style>
+  :root{--bg1:#fff1f3;--bg2:#ffe3ea;--rose:#e0567a;--deep:#8a2c4a;--ink:#4a2a35;--card:#ffffffd9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;color:var(--ink);
+    background:linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh;padding:24px 14px 60px}
+  .wrap{max-width:760px;margin:auto}
+  header{text-align:center;margin-bottom:22px}
+  h1{margin:0;color:var(--deep);font-size:2.1rem}
+  header p{margin:6px 0 0;opacity:.75}
+  .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .hearts span{position:absolute;bottom:-40px;opacity:.5;animation:up linear forwards}
+  @keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  .wrap{position:relative;z-index:1}
+  .card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:16px;
+    box-shadow:0 6px 22px #e0567a22;backdrop-filter:blur(4px)}
+  .card h2{margin:0 0 4px;font-size:1.1rem;color:var(--deep)}
+  .card small{opacity:.65}
+  .clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
+  .clock div{background:linear-gradient(#fff,#ffeef2);border-radius:14px;padding:10px 2px}
+  .clock b{display:block;font-size:1.7rem;color:var(--rose);font-variant-numeric:tabular-nums}
+  .clock span{font-size:.78rem;opacity:.7}
+  .total{text-align:center;margin-top:10px;font-size:.9rem;opacity:.75}
+  .total b{color:var(--rose);font-variant-numeric:tabular-nums}
+  .away{background:linear-gradient(135deg,#fff,#ffe0e8)}
+  .route{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:1.05rem}
+  .route i{flex:1;border-top:2px dashed var(--rose);margin:0 10px;position:relative}
+  .route i::after{content:"✈️";position:absolute;top:-13px;left:50%;transform:translateX(-50%) scaleX(-1)}
+  .timeline{position:relative;margin-top:12px;padding-right:22px;border-right:3px solid #f3a7bb}
+  .ev{position:relative;margin-bottom:16px}
+  .ev::before{content:"";position:absolute;right:-31px;top:6px;width:14px;height:14px;border-radius:50%;
+    background:var(--rose);border:3px solid #fff;box-shadow:0 0 0 2px #f3a7bb}
+  .ev h3{margin:0;font-size:1rem}
+  .ev time{font-size:.8rem;opacity:.65;display:block;margin:2px 0}
+  .ev .gap{font-size:.8rem;color:var(--rose)}
+  form{display:grid;gap:8px;margin-top:10px}
+  input,button{font:inherit;padding:10px;border-radius:12px;border:1px solid #f3a7bb;background:#fff}
+  button{background:var(--rose);color:#fff;border:0;cursor:pointer}
+  .del{background:none;color:#b66;padding:0 6px;font-size:.8rem;border:0;cursor:pointer}
+  footer{text-align:center;opacity:.6;font-size:.85rem;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<div class="wrap">
+  <header>
+    <h1>قصتنا 💗</h1>
+    <p>كل ثانية معها لها قيمة… وهنا نحسبها</p>
+  </header>
+
+  <section class="card">
+    <h2>من أول رسالة بيننا</h2>
+    <small>١٧ أيار ٢٠٢٦ — ١٢:٥٢ بتوقيت ألمانيا</small>
+    <div class="clock" id="c-first"></div>
+    <div class="total" id="t-first"></div>
+  </section>
+
+  <section class="card">
+    <h2>من أول «بحبك» منها 🥹</h2>
+    <small>٢٤ أيار ٢٠٢٦ — ٠٢:٤٨ بتوقيت ألمانيا</small>
+    <div class="clock" id="c-love"></div>
+    <div class="total" id="t-love"></div>
+  </section>
+
+  <section class="card">
+    <h2>من كتب الكتاب 💍</h2>
+    <small>١٥ تشرين الأول ٢٠٢٦</small>
+    <div class="clock" id="c-nikah"></div>
+  </section>
+
+  <section class="card away">
+    <h2>من آخر لقاء… لحد اللقاء الجاي 🤍</h2>
+    <small>آخر مرة شفنا بعض: ١٩ تشرين الأول ٢٠٢٦ (جلسة التصوير)</small>
+    <div class="route"><span>🇩🇪 أنا في ألمانيا</span><i></i><span>هي في سوريا 🇸🇾</span></div>
+    <div class="clock" id="c-away"></div>
+    <div class="total" id="next"></div>
+  </section>
+
+  <section class="card">
+    <h2>خط الزمن</h2>
+    <div class="timeline" id="tl"></div>
+  </section>
+
+  <section class="card">
+    <h2>أضف لحظة جديدة ✨</h2>
+    <form id="f">
+      <input id="ft" placeholder="شو صار؟ (مثلاً: أول مكالمة فيديو)" required>
+      <input id="fd" type="datetime-local" required>
+      <button>حفظ اللحظة</button>
+    </form>
+    <small>تُحفظ على هذا الجهاز فقط.</small>
+  </section>
+
+  <footer>صُنع بحب 💞</footer>
+</div>
+
+<script>
+// كل الأوقات بتوقيت ألمانيا (صيفي +02:00 في أيار وتشرين الأول)
+const BASE = [
+  {t:"أول رسالة وصلتها 💌", d:"2026-05-17T12:52:00+02:00", n:"بداية كل شي"},
+  {t:"ردّت على أول رسالة", d:"2026-05-17T13:13:00+02:00", n:"انتظرت ٢١ دقيقة وكانت أحلى ٢١ دقيقة"},
+  {t:"قالتلي «جد بحبك» 🥹", d:"2026-05-24T02:48:00+02:00", n:"أحلى جملة بالدنيا"},
+  {t:"اللقاء الأول 🫂", d:"2026-10-10T12:00:00+02:00", n:"أخيراً بنفس المكان"},
+  {t:"كتب الكتاب 💍", d:"2026-10-15T12:00:00+02:00", n:"صرنا لبعض رسمياً"},
+  {t:"مفاجأة بسيطة لمشمش 🎁", d:"2026-10-17T12:00:00+02:00", n:""},
+  {t:"جلسة التصوير 📸", d:"2026-10-19T12:00:00+02:00", n:"آخر يوم سوا… لحد اللقاء الجاي"},
+];
+const FIRST=new Date(BASE[0].d), LOVE=new Date(BASE[2].d),
+      NIKAH=new Date(BASE[4].d), LAST=new Date(BASE[6].d);
+// لو عندك تاريخ اللقاء الجاي حطه هنا، مثال: "2027-01-20T00:00:00+01:00"
+const NEXT_MEET = null;
+
+const pad=n=>String(n).padStart(2,"0");
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const fmtDate=d=>ar(d.toLocaleString("ar",{timeZone:"Europe/Berlin",day:"numeric",month:"long",year:"numeric",
+  hour:"2-digit",minute:"2-digit"}));
+
+function parts(ms){
+  const s=Math.floor(Math.abs(ms)/1000);
+  return {d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60,total:s};
+}
+function clock(id,ms){
+  const p=parts(ms);
+  document.getElementById(id).innerHTML=
+    [[p.d,"يوم"],[pad(p.h),"ساعة"],[pad(p.m),"دقيقة"],[pad(p.s),"ثانية"]]
+    .map(([v,l])=>`<div><b>${ar(v)}</b><span>${l}</span></div>`).join("");
+  return p;
+}
+function tick(){
+  const now=Date.now();
+  let p=clock("c-first",now-FIRST);
+  document.getElementById("t-first").innerHTML=`يعني <b>${ar(p.total.toLocaleString("en"))}</b> ثانية من الحب`;
+  p=clock("c-love",now-LOVE);
+  document.getElementById("t-love").innerHTML=`<b>${ar(Math.floor(p.total/60).toLocaleString("en"))}</b> دقيقة وأنا مبسوط`;
+  clock("c-nikah",now-NIKAH);
+  clock("c-away",now-LAST);
+  const nx=document.getElementById("next");
+  if(NEXT_MEET){
+    const diff=new Date(NEXT_MEET)-now, q=parts(diff);
+    nx.innerHTML=diff>0?`باقي على اللقاء: <b>${ar(q.d)}</b> يوم و <b>${ar(q.h)}</b> ساعة و <b>${ar(q.m)}</b> دقيقة 🥰`:"اللقاء صار! 🎉";
+  }else nx.textContent="لما نحدد موعد اللقاء الجاي بنحط عدّاد تنازلي هون 🤞";
+}
+
+function load(){try{return JSON.parse(localStorage.moments||"[]")}catch{return[]}}
+function render(){
+  const extra=load().map((e,i)=>({...e,i,custom:true}));
+  const all=[...BASE,...extra].sort((a,b)=>new Date(a.d)-new Date(b.d));
+  let prev=null;
+  document.getElementById("tl").innerHTML=all.map(e=>{
+    const dt=new Date(e.d);
+    let gap="";
+    if(prev){const p=parts(dt-prev);gap=p.d?`بعد ${ar(p.d)} يوم`:p.h?`بعد ${ar(p.h)} ساعة و${ar(p.m)} دقيقة`:`بعد ${ar(p.m)} دقيقة`;}
+    prev=dt;
+    return `<div class="ev"><h3>${e.t}${e.custom?` <button class="del" onclick="del(${e.i})">حذف</button>`:""}</h3>
+      <time>${fmtDate(dt)}</time>${e.n?`<div>${e.n}</div>`:""}${gap?`<div class="gap">${gap}</div>`:""}</div>`;
+  }).join("");
+}
+function del(i){const a=load();a.splice(i,1);localStorage.moments=JSON.stringify(a);render();}
+document.getElementById("f").onsubmit=e=>{
+  e.preventDefault();
+  const a=load();a.push({t:ft.value,d:new Date(fd.value).toISOString(),n:""});
+  localStorage.moments=JSON.stringify(a);e.target.reset();render();
+};
+
+// قلوب طايرة
+setInterval(()=>{
+  const s=document.createElement("span");
+  s.textContent=["💗","💕","🤍","💞"][Math.random()*4|0];
+  s.style.cssText=`right:${Math.random()*100}%;font-size:${14+Math.random()*18}px;animation-duration:${6+Math.random()*6}s`;
+  hearts.appendChild(s);setTimeout(()=>s.remove(),12000);
+},1200);
+
+render();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
